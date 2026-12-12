@@ -130,7 +130,7 @@ public class App extends JFrame {
     private final JButton edit = new SoftButton("Редактирай"), remove = new SoftButton("Изтрий");
 
     App(Catalog catalog) {
-        super("GameStore");
+        super("GameStore — каталог за видеоигри  |  Мартин Емилов Илиев  |  ФН 24180037");
         this.catalog = catalog;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         JPanel body = new JPanel(new BorderLayout(0, 15));
@@ -252,6 +252,13 @@ public class App extends JFrame {
         menu.addSeparator();
         menu.add("Изход").addActionListener(e -> dispose());
         bar.add(menu);
+        JMenuItem about = new JMenuItem("За проекта");
+        about.setMaximumSize(about.getPreferredSize());
+        about.addActionListener(e -> JOptionPane.showMessageDialog(this,
+                new String[]{"GameStore — управление на каталог и наличности на видеоигри",
+                        "Мартин Емилов Илиев", "Факултетен номер 24180037", "Група 1971"},
+                "За проекта", JOptionPane.PLAIN_MESSAGE));
+        bar.add(about);
         bar.setBorder(BorderFactory.createEmptyBorder(0,18,0,0));
         bar.setBackground(PAPER);
         setJMenuBar(bar);
@@ -521,5 +528,6 @@ record Glyph(int type, Color color) implements Icon {
         g.dispose();
     }
 }
+
 
 
